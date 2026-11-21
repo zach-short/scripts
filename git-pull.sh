@@ -1,8 +1,8 @@
 #!/bin/bash
 REPOS=(
-  ~/Projects/ezhomesteading/backend
-  ~/Projects/ezhomesteading/native
-  ~/Projects/ezhomesteading/web
+  ~/Developer/dan-short/ezhomesteading/backend
+  ~/Developer/dan-short/ezhomesteading/native
+  ~/Developer/dan-short/ezhomesteading/web
 )
 
 for repo in "${REPOS[@]}"; do

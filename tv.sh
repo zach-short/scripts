@@ -3,7 +3,7 @@
 TV_IP="${TV_IP:-192.168.1.128}"
 TV_PORT="${TV_PORT:-5555}"
 TV="$TV_IP:$TV_PORT"
-LOG="$HOME/Projects/scripts/tv-removed.log"
+LOG="$HOME/Developer/zach-short/scripts/tv-removed.log"
 
 tv_adb() { adb -s "$TV" "$@"; }
 

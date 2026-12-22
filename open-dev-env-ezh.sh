@@ -1,8 +1,8 @@
 #!/bin/bash
 
-NATIVE_DIR=~/Projects/ezhomesteading/native
-BACKEND_DIR=~/Projects/ezhomesteading/backend
-WEB_DIR=~/Projects/ezhomesteading/web
+NATIVE_DIR=~/Developer/dan-short/ezhomesteading/native
+BACKEND_DIR=~/Developer/dan-short/ezhomesteading/backend
+WEB_DIR=~/Developer/dan-short/ezhomesteading/web
 
 INCLUDE_WEB=false
 

@@ -1,7 +1,4 @@
 #!/bin/bash
-# tv — adb shortcuts for the TCL Google TV
-# usage: tv [command] [args]   (no command opens a menu)
-# override the address with: TV_IP=192.168.1.50 tv connect
 
 TV_IP="${TV_IP:-192.168.1.128}"
 TV_PORT="${TV_PORT:-5555}"
@@ -102,7 +99,6 @@ case "$CMD" in
     tv_adb shell pm list packages -d | sed 's/^package://' | sort
     ;;
   removed)
-    # packages present on the system but not installed for user 0
     comm -23 \
       <(tv_adb shell pm list packages -u | sed 's/^package://' | tr -d '\r' | sort) \
       <(tv_adb shell pm list packages | sed 's/^package://' | tr -d '\r' | sort)
@@ -130,8 +126,6 @@ case "$CMD" in
       && echo "$(date '+%F %T') enabled $1" >> "$LOG"
     ;;
   usage)
-    # yearly usagestats: screen time (totalTimeUsed) and foreground-service time (totalTimeFS),
-    # the second catches background work like casting that never shows on screen
     tv_adb shell dumpsys usagestats | tr -d '\r' | awk -v all="$1" '
       function secs(t,  n, a) { n = split(t, a, ":"); return n == 3 ? a[1]*3600 + a[2]*60 + a[3] : a[1]*60 + a[2] }
       function val(k,  m) { return match($0, k "=\"[^\"]*\"") ? substr($0, RSTART + length(k) + 2, RLENGTH - length(k) - 3) : "" }
@@ -189,7 +183,6 @@ case "$CMD" in
       exit 0
     fi
     [ -f "$1" ] || { echo "No such file: $1"; exit 1; }
-    # warn when the image is smaller than 1080p; it will look soft on a 4K panel
     W=$(sips -g pixelWidth "$1" 2>/dev/null | awk '/pixelWidth/ {print $2}')
     H=$(sips -g pixelHeight "$1" 2>/dev/null | awk '/pixelHeight/ {print $2}')
     if [ -n "$W" ] && { [ "$W" -lt 1920 ] || [ "$H" -lt 1080 ]; }; then
@@ -198,7 +191,6 @@ case "$CMD" in
     NAME=$(basename "$1")
     tv_adb shell mkdir -p "$WALL_DIR"
     tv_adb push "$1" "$WALL_DIR/$NAME" || exit 1
-    # ask the media scanner to index it so file pickers can see it
     tv_adb shell am broadcast -a android.intent.action.MEDIA_SCANNER_SCAN_FILE \
       -d "file://$WALL_DIR/$NAME" >/dev/null 2>&1
     echo "In Projectivy: gear icon (Projectivy settings) → Appearance → Wallpaper → Launcher wallpaper → Media file (Premium) → Pictures/Wallpapers/$NAME"

@@ -1,8 +1,4 @@
 #!/bin/bash
-# chrome-silent: start Chrome without the "started debugging this browser" bar
-# usage: chrome-silent <install|uninstall|status>
-# install adds a `chrome` alias to ~/.zshrc and a Dock app at ~/Applications/Chrome Silent.app.
-# Both start Chrome with --silent-debugger-extension-api. Safe to run more than once.
 
 FLAG="--silent-debugger-extension-api"
 ZSHRC="$HOME/.zshrc"
@@ -27,7 +23,6 @@ EOF
 
 has_alias() { [ -f "$ZSHRC" ] && grep -qxF "$ALIAS_LINE" "$ZSHRC"; }
 
-# The command line of the main Chrome process (not its helpers), or nothing.
 chrome_cmd() {
   local pid
   pid=$(pgrep -f "$CHROME_MAIN" | head -1)
@@ -66,14 +61,12 @@ case "$CMD" in
     if has_alias; then
       echo "alias:  already in $ZSHRC"
     else
-      # Start on a new line if the file does not end with one.
       if [ -s "$ZSHRC" ] && [ -n "$(tail -c1 "$ZSHRC")" ]; then echo >> "$ZSHRC"; fi
       echo "$ALIAS_LINE" >> "$ZSHRC" || exit 1
       echo "alias:  added to $ZSHRC (open a new terminal tab to use it)"
     fi
     mkdir -p "$(dirname "$APP")" || exit 1
     rm -rf "$APP"
-    # osacompile always prints a codesign note, so show its output only when it fails.
     if ! out=$(osacompile -o "$APP" -e "do shell script \"open -a \\\"Google Chrome\\\" --args $FLAG\"" 2>&1); then
       echo "$out" >&2
       exit 1
